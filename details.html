@@ -2,45 +2,168 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>تفاصيل الكمبيوتر</title>
-    <link rel="stylesheet" href="css/d_style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="تفاصيل الجهاز الكاملة: المواصفات التقنية، السعر، وخيارات الطلب من متجر ال فليح.">
+    <title>تفاصيل الجهاز | ال فليح للحاسوب والبرمجة</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    
-    <header>
-      <h1>تفاصيل الكمبيوتر</h1>
+
+    <!-- الهيدر -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <button class="hamburger" data-menu-open aria-label="فتح القائمة" aria-expanded="false" aria-controls="sidebar">
+                <span class="line"></span><span class="line"></span><span class="line"></span>
+            </button>
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">AF</span>
+                <span class="brand-text"><strong>ال فليح</strong><small>للحاسوب والبرمجة</small></span>
+            </a>
+            <nav class="main-nav" aria-label="التنقل الرئيسي">
+                <a href="index.html">الرئيسية</a>
+                <a href="shop.html">المتجر</a>
+                <a href="recomend.html">التوصيات</a>
+                <a href="info.html">معلومات</a>
+            </nav>
+            <a href="shop.html" class="btn btn-primary btn-sm header-cta">🛒 تسوّق الآن</a>
+        </div>
     </header>
 
-    <div class="main-content-wrapper">
-        <div id="img-holder">
-            <img id="comp-image" src="" alt="صورة الحاسوب">
+    <!-- القائمة الجانبية -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar" aria-hidden="true">
+        <div class="sidebar-head">
+            <strong>القائمة الرئيسية</strong>
+            <button class="icon-btn" data-menu-close aria-label="إغلاق القائمة">✕</button>
         </div>
+        <nav aria-label="قائمة جانبية">
+            <ul>
+                <li><a href="index.html"><span class="ico">🏠</span> الصفحة الرئيسية</a></li>
+                <li><a href="shop.html"><span class="ico">🛒</span> المتجر</a></li>
+                <li><a href="recomend.html"><span class="ico">✨</span> التوصيات</a></li>
+                <li><a href="info.html"><span class="ico">📚</span> معلومات عن الحاسوب</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-foot">
+            <b>شركة ال فليح للحاسوب والبرمجة</b>
+            أحدث الأجهزة وأفضل الأسعار — نخدم جميع مدن العراق 🇮🇶
+        </div>
+    </aside>
 
-        <div id="detalis-con"> 
-            <h1 id="comp-name"></h1>
-            <p id="comp-price"></p>
-            <p id="comp-type"></p>
-            
-            <!-- جدول المواصفات التقنية -->
-            <div id="specs-container">
-                <h3>1. المواصفات التقنية</h3>
-                <table class="specs-table">
-                    <thead>
-                        <tr>
-                            <th>المواصفة</th>
-                            <th>التفاصيل</th>
-                        </tr>
-                    </thead>
-                    <tbody id="specs-tbody">
-                        <!-- سيتم تعبئة البيانات ديناميكياً هنا -->
-                    </tbody>
-                </table>
+    <main>
+        <section class="section" style="padding-top:34px;">
+            <div class="container" id="detailsRoot">
+                <!-- مسار التنقل -->
+                <nav class="breadcrumb" aria-label="مسار التنقل">
+                    <a href="index.html">الرئيسية</a>
+                    <span class="sep">/</span>
+                    <a href="shop.html">المتجر</a>
+                    <span class="sep">/</span>
+                    <span aria-current="page" id="crumbName">تفاصيل الجهاز</span>
+                </nav>
+
+                <!-- المحتوى يُبنى ديناميكياً من js/details.js -->
+                <div class="details-grid" id="detailsGrid" data-reveal>
+                    <div class="gallery">
+                        <img id="compImage" src="" alt="">
+                        <p class="zoom-hint">🔍 مرّر فوق الصورة لتكبيرها</p>
+                    </div>
+
+                    <div class="details-info">
+                        <span class="pill" id="compType"></span>
+                        <h1 id="compName"></h1>
+                        <p class="tagline" id="compTagline"></p>
+
+                        <div class="meta-row">
+                            <span class="meta-chip">🏭 الماركة: <b id="compBrand"></b></span>
+                            <span class="meta-chip">✅ الحالة: <b>متوفر في المخزون</b></span>
+                            <span class="meta-chip">🛡️ الضمان: <b>12 شهر</b></span>
+                        </div>
+
+                        <div class="price-box">
+                            <div>
+                                <div class="big-price" id="compPrice"></div>
+                                <div class="price-note">السعر شامل الضمان — التوصيل لكل مدن العراق</div>
+                            </div>
+                            <span style="background:rgba(255,255,255,.16);padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:700;">
+                                💳 تقسيط متوفر
+                            </span>
+                        </div>
+
+                        <div class="specs-panel">
+                            <div class="specs-panel__head">📋 المواصفات التقنية</div>
+                            <table class="specs-table">
+                                <tbody id="specsBody"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="actions-row">
+                            <button class="btn btn-success btn-lg" id="buyBtn">🛒 اطلب الآن</button>
+                            <a href="shop.html" class="btn btn-ghost btn-lg">↩ رجوع للمتجر</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- منتجات مشابهة -->
+                <div id="relatedSection" hidden>
+                    <div class="related-head">
+                        <h2>قد يعجبك أيضاً 🤝</h2>
+                        <a href="shop.html" class="btn btn-outline btn-sm">عرض كل الأجهزة ←</a>
+                    </div>
+                    <div class="grid grid-3" id="relatedGrid"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html">
+                        <span class="brand-mark" aria-hidden="true">AF</span>
+                        <span class="brand-text"><strong>ال فليح</strong><small>للحاسوب والبرمجة</small></span>
+                    </a>
+                    <p>شركاءك الموثوقون في عالم الحاسوب — نوفر أجهزة أصلية مضمونة، ونساعدك على اختيار الجهاز المناسب لاحتياجك وميزانيتك.</p>
+                </div>
+                <div>
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الصفحة الرئيسية</a></li>
+                        <li><a href="shop.html">المتجر</a></li>
+                        <li><a href="recomend.html">التوصيات</a></li>
+                        <li><a href="info.html">معلومات عن الحاسوب</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>أصناف الحواسيب</h4>
+                    <ul>
+                        <li><a href="shop.html?type=gaming">حواسيب ألعاب</a></li>
+                        <li><a href="shop.html?type=editing">أجهزة مونتاج</a></li>
+                        <li><a href="shop.html?type=programming">أجهزة برمجة</a></li>
+                        <li><a href="shop.html?type=browsing">حواسيب تصفح</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>تواصل معنا</h4>
+                    <ul class="footer-contact">
+                        <li><span class="ico">📍</span> العراق — البصرة</li>
+                        <li><span class="ico">📞</span> <a href="tel:07701234567">0770 123 4567</a></li>
+                        <li><span class="ico">✉️</span> <a href="mailto:info@alfalih.example">info@alfalih.example</a></li>
+                        <li><span class="ico">🕐</span> يومياً: 9 صباحاً — 10 مساءً</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © <span data-year></span> <b>شركة ال فليح للحاسوب والبرمجة</b> — جميع الحقوق محفوظة.
             </div>
         </div>
-    </div>
+    </footer>
 
-    <button id="buybtn">شراء الآن</button> <a href="Shop.html"><button id="back" >رجوع</button></a>
-
-<script src="detailsjs.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/details.js"></script>
 </body>
 </html>

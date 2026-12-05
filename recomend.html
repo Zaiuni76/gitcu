@@ -2,39 +2,167 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>التوصيات</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="أداة ذكية تختار لك أفضل حاسوب حسب ميزانيتك ونوع استخدامك: ألعاب، مونتاج، برمجة أو تصفح.">
+    <title>التوصيات الذكية | ال فليح للحاسوب والبرمجة</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header><h1>اختر ما يناسبك</h1></header>
 
-    <div style="text-align: center; margin: 20px;">
-        <input type="number" id="budget" placeholder="ميزانيتك ($)">
-        <br><br>
-        
-        <select id="usage">
-            <option value="gaming">للألعاب</option>
-            <option value="editing">للمونتاج</option>
-            <option value="programming">للبرمجة</option>
-            <option value="browsing">للتصفح العادي</option>
-        </select>
-        <br><br>
-        <!-- مثال لزر يتم إنشاؤه برمجياً لكل كمبيوتر -->
-<button onclick="goToDetails(0)">تفاصيل الكمبيوتر</button>
+    <!-- الهيدر -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <button class="hamburger" data-menu-open aria-label="فتح القائمة" aria-expanded="false" aria-controls="sidebar">
+                <span class="line"></span><span class="line"></span><span class="line"></span>
+            </button>
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">AF</span>
+                <span class="brand-text"><strong>ال فليح</strong><small>للحاسوب والبرمجة</small></span>
+            </a>
+            <nav class="main-nav" aria-label="التنقل الرئيسي">
+                <a href="index.html">الرئيسية</a>
+                <a href="shop.html">المتجر</a>
+                <a href="recomend.html">التوصيات</a>
+                <a href="info.html">معلومات</a>
+            </nav>
+            <a href="shop.html" class="btn btn-primary btn-sm header-cta">🛒 تسوّق الآن</a>
+        </div>
+    </header>
 
-<script>
-  function goToDetails(computerId) {
-    // الانتقال لصفحة التفاصيل مع تمرير الـ id في الرابط
-    window.location.href = `details.html?id=${computerId}`;
-  }
-</script>
-        <button onclick="findMyPC()">ابحث</button>
-    </div>
+    <!-- القائمة الجانبية -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar" aria-hidden="true">
+        <div class="sidebar-head">
+            <strong>القائمة الرئيسية</strong>
+            <button class="icon-btn" data-menu-close aria-label="إغلاق القائمة">✕</button>
+        </div>
+        <nav aria-label="قائمة جانبية">
+            <ul>
+                <li><a href="index.html"><span class="ico">🏠</span> الصفحة الرئيسية</a></li>
+                <li><a href="shop.html"><span class="ico">🛒</span> المتجر</a></li>
+                <li><a href="recomend.html"><span class="ico">✨</span> التوصيات</a></li>
+                <li><a href="info.html"><span class="ico">📚</span> معلومات عن الحاسوب</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-foot">
+            <b>شركة ال فليح للحاسوب والبرمجة</b>
+            أحدث الأجهزة وأفضل الأسعار — نخدم جميع مدن العراق 🇮🇶
+        </div>
+    </aside>
 
-    <div class="container" id="resultsArea"></div>
+    <main>
+        <section class="section" style="padding-top:34px;">
+            <div class="container">
+                <!-- المقدمة -->
+                <div class="reco-hero" data-reveal>
+                    <span class="pill pill--accent" style="margin-bottom:14px;">✨ مساعدك الذكي</span>
+                    <h1>اختر ما يناسبك بالضبط</h1>
+                    <p>حدّد ميزانيتك ونوع استخدامك، وسنشرح لك لماذا هذا الجهاز هو الأنسب لك — بدون تعقيد.</p>
+                </div>
 
-    <script src="java.js"></script>
-    
-    
+                <!-- نموذج البحث -->
+                <form class="reco-form" id="recoForm" data-reveal novalidate>
+                    <h2>📝 أخبرنا عن احتياجاتك</h2>
+                    <div class="form-grid">
+                        <label class="field" id="budgetField">
+                            <span>الميزانية بالدولار ($) <span class="hint">— السعر القصوى</span></span>
+                            <div class="budget-slider-row">
+                                <input type="range" id="budgetRange" min="200" max="1500" step="50" value="800"
+                                       aria-label="حجم الميزانية">
+                                <span class="budget-value" id="budgetValue">$800</span>
+                            </div>
+                            <input type="number" id="budgetInput" class="field-control"
+                                   placeholder="مثال: 800" min="1" max="100000" inputmode="numeric" style="margin-top:8px;">
+                            <span class="field-error">الرجاء إدخال ميزانية صحيحة أكبر من صفر</span>
+                        </label>
+
+                        <div class="field">
+                            <span>نوع الاستخدام</span>
+                            <div class="usage-chips" role="radiogroup" aria-label="نوع الاستخدام">
+                                <label class="usage-chip is-selected">
+                                    <input type="radio" name="usage" value="any" checked>
+                                    🎯 الكل
+                                </label>
+                                <label class="usage-chip">
+                                    <input type="radio" name="usage" value="gaming">
+                                    🎮 ألعاب
+                                </label>
+                                <label class="usage-chip">
+                                    <input type="radio" name="usage" value="editing">
+                                    🎬 مونتاج
+                                </label>
+                                <label class="usage-chip">
+                                    <input type="radio" name="usage" value="programming">
+                                    💻 برمجة
+                                </label>
+                                <label class="usage-chip">
+                                    <input type="radio" name="usage" value="browsing">
+                                    🌐 تصفح
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <span>&nbsp;</span>
+                            <button type="submit" class="btn btn-primary btn-lg btn-block">🔎 ابحث عن أنسب جهاز</button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- النتائج -->
+                <div id="resultsArea" aria-live="polite"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html">
+                        <span class="brand-mark" aria-hidden="true">AF</span>
+                        <span class="brand-text"><strong>ال فليح</strong><small>للحاسوب والبرمجة</small></span>
+                    </a>
+                    <p>شركاءك الموثوقون في عالم الحاسوب — نوفر أجهزة أصلية مضمونة، ونساعدك على اختيار الجهاز المناسب لاحتياجك وميزانيتك.</p>
+                </div>
+                <div>
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الصفحة الرئيسية</a></li>
+                        <li><a href="shop.html">المتجر</a></li>
+                        <li><a href="recomend.html">التوصيات</a></li>
+                        <li><a href="info.html">معلومات عن الحاسوب</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>أصناف الحواسيب</h4>
+                    <ul>
+                        <li><a href="shop.html?type=gaming">حواسيب ألعاب</a></li>
+                        <li><a href="shop.html?type=editing">أجهزة مونتاج</a></li>
+                        <li><a href="shop.html?type=programming">أجهزة برمجة</a></li>
+                        <li><a href="shop.html?type=browsing">حواسيب تصفح</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>تواصل معنا</h4>
+                    <ul class="footer-contact">
+                        <li><span class="ico">📍</span> العراق — البصرة</li>
+                        <li><span class="ico">📞</span> <a href="tel:07701234567">0770 123 4567</a></li>
+                        <li><span class="ico">✉️</span> <a href="mailto:info@alfalih.example">info@alfalih.example</a></li>
+                        <li><span class="ico">🕐</span> يومياً: 9 صباحاً — 10 مساءً</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © <span data-year></span> <b>شركة ال فليح للحاسوب والبرمجة</b> — جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/recomend.js"></script>
 </body>
 </html>
