@@ -2,61 +2,284 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>الصفحة الرئيسية</title>
-    <link rel="stylesheet" href="css/index_style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="شركة ال فليح للحاسوب والبرمجة — حواسيب موثوقة لكل احتياجاتك: ألعاب، مونتاج، برمجة وتصفح. أسعار منافسة وضمان حقيقي.">
+    <title>ال فليح للحاسوب والبرمجة | الصفحة الرئيسية</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <aside id="sidebar">
-  <button id="sideBtn1"> <h1 id="sidebarTitle">[x] </h1></button>
-   
-    <hr>
-  <ul>
-    <li><a href="index.html">الصفحة الرئيسية</a></li>
-    <li><a href="shop.html">المتجر</a></li>
-    <li><a href="info.html">معلومات</a></li>
-    <li><a href="recomend.html">توصيات</a></li> 
-  </ul>
-</aside>
 
-        
-    <header>
-        <div id="btnholder"><button id="sideBtn">
-
-
-        <span class="line"></span>
-        <span class="line"></span>
-        <span class="line"></span>
-        </button>
+    <!-- الهيدر -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <button class="hamburger" data-menu-open aria-label="فتح القائمة" aria-expanded="false" aria-controls="sidebar">
+                <span class="line"></span><span class="line"></span><span class="line"></span>
+            </button>
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">AF</span>
+                <span class="brand-text"><strong>ال فليح</strong><small>للحاسوب والبرمجة</small></span>
+            </a>
+            <nav class="main-nav" aria-label="التنقل الرئيسي">
+                <a href="index.html">الرئيسية</a>
+                <a href="shop.html">المتجر</a>
+                <a href="recomend.html">التوصيات</a>
+                <a href="info.html">معلومات</a>
+            </nav>
+            <a href="shop.html" class="btn btn-primary btn-sm header-cta">🛒 تسوّق الآن</a>
         </div>
-      <DIv id="titeholder"><h1>شركة ال فليح للحاسوب والبرمجة</h1></DIv>
-     
-    
     </header>
-    <div class="container">
-        <a href="shop.html" class="card">
-            <img src="img/صور المتجر.jpg" alt="المتجر">
-            <div class="card-content">
-                <h2>المتجر</h2>
-                <p>تصفح جميع الحواسيب والقطع المتوفرة لدينا.</p>
-            </div>
-        </a>
 
-        <a href="recomend.html" class="card">
-            <img src="img/الاختيار.jpg" alt="التوصيات">
-            <div class="card-content">
-                <h2>التوصيات</h2>
-                <p>ابحث عن الحاسوب الذي يلبي احتياجاتك وميزانيتك بدقة.</p>
-            </div>
-        </a>
+    <!-- القائمة الجانبية -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar" aria-hidden="true">
+        <div class="sidebar-head">
+            <strong>القائمة الرئيسية</strong>
+            <button class="icon-btn" data-menu-close aria-label="إغلاق القائمة">✕</button>
+        </div>
+        <nav aria-label="قائمة جانبية">
+            <ul>
+                <li><a href="index.html"><span class="ico">🏠</span> الصفحة الرئيسية</a></li>
+                <li><a href="shop.html"><span class="ico">🛒</span> المتجر</a></li>
+                <li><a href="recomend.html"><span class="ico">✨</span> التوصيات</a></li>
+                <li><a href="info.html"><span class="ico">📚</span> معلومات عن الحاسوب</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-foot">
+            <b>شركة ال فليح للحاسوب والبرمجة</b>
+            أحدث الأجهزة وأفضل الأسعار — نخدم جميع مدن العراق 🇮🇶
+        </div>
+    </aside>
 
-        <a href="info.html" class="card">
-            <img src="img/قطع الحاسوب.jpg" alt="معلومات عن الحاسوب">
-            <div class="card-content">
-                <h2>معلومات</h2>
-                <p>شرح كل قطع الحاسوب .</p>
+    <main>
+        <!-- قسم البطل -->
+        <section class="hero">
+            <div class="container hero-inner">
+                <div data-reveal>
+                    <span class="pill pill--accent">⚡ عروض 2026 — خصم حتى 20%</span>
+                    <h1>حاسوبك القادم <span class="grad-text">يبدأ من هنا</span> 🚀</h1>
+                    <p>
+                        سواء كنت تبحث عن جهاز ألعاب قوي، أو حاسوب للمونتاج والبرمجة، أو جهاز بسيط
+                        للاستخدام اليومي — نوفر لك التوصية الدقيقة بميزانيتك، مع ضمان حقيقي ودعم فني بالكامل.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="shop.html" class="btn btn-primary btn-lg">🛍️ تصفّح المتجر</a>
+                        <a href="recomend.html" class="btn btn-outline btn-lg">✨ اختر حاسوبك بذكاء</a>
+                    </div>
+                    <ul class="hero-stats">
+                        <li><b>+9</b><span>أجهزة متوفرة</span></li>
+                        <li><b>4</b><span>أصناف للاستخدام</span></li>
+                        <li><b>100%</b><span>ضمان على الأجهزة</span></li>
+                    </ul>
+                </div>
+
+                <div class="hero-card" data-reveal>
+                    <span class="chip">🔥 الأكثر طلباً</span>
+                    <img src="img/msi.jpg" alt="MSI GF63 Thin 11 — حاسوب ألعاب">
+                    <div class="hero-card__row">
+                        <h3>MSI GF63 Thin 11</h3>
+                        <span class="price">$900</span>
+                    </div>
+                    <div class="hero-card__row">
+                        <span style="color:#a9bcdf;font-size:13.5px;">i7 • RTX 3050 • 16GB RAM</span>
+                        <button class="btn btn-primary btn-sm" onclick="viewDetails(0)">التفاصيل ←</button>
+                    </div>
+                </div>
             </div>
-        </a>
-    </div>
-    <script src="java.js"></script>
+        </section>
+
+        <!-- الأقسام -->
+        <section class="section">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <span class="pill">استكشف موقعنا</span>
+                    <h2>كل ما تحتاجه في مكان واحد</h2>
+                    <p>ثلاثة أقسام رئيسية تخدمك من أول زيارة حتى بعد الشراء.</p>
+                </div>
+
+                <div class="grid grid-3">
+                    <a href="shop.html" class="card" data-reveal>
+                        <div class="card__media">
+                            <img src="img/صور المتجر.jpg" alt="المتجر">
+                        </div>
+                        <div class="card__content">
+                            <h3>🛒 المتجر</h3>
+                            <p>تصفح جميع الحواسيب المتوفرة مع إمكانية البحث والفرز حسب السعر والنوع.</p>
+                            <span class="card__link">ادخل الآن <span class="arrow">←</span></span>
+                        </div>
+                    </a>
+
+                    <a href="recomend.html" class="card" data-reveal>
+                        <div class="card__media">
+                            <img src="img/الاختيار.jpg" alt="التوصيات">
+                        </div>
+                        <div class="card__content">
+                            <h3>✨ التوصيات</h3>
+                            <p>أدخل ميزانيتك ونوع استخدامك، وسنقترح عليك أفضل جهاز يناسبك بدقة.</p>
+                            <span class="card__link">اختر جهازك <span class="arrow">←</span></span>
+                        </div>
+                    </a>
+
+                    <a href="info.html" class="card" data-reveal>
+                        <div class="card__media">
+                            <img src="img/قطع الحاسوب.jpg" alt="معلومات عن الحاسوب">
+                        </div>
+                        <div class="card__content">
+                            <h3>📚 معلومات</h3>
+                            <p>دليل مبسّط يشرح كل قطع الحاسوب: المعالج، الرام، كرت الشاشة والمزيد.</p>
+                            <span class="card__link">اقرأ الآن <span class="arrow">←</span></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- منتجات مميزة -->
+        <section class="section">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <span class="pill pill--accent">مختارات</span>
+                    <h2>أجهزة مميزة هذا الأسبوع</h2>
+                    <p>ثلاثة أجهزة نوصي بها لتناسب مختلف الاحتياجات والميزانيات.</p>
+                </div>
+                <div class="grid grid-3" id="featuredGrid"></div>
+            </div>
+        </section>
+
+        <!-- المزايا -->
+        <section class="section">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <span class="pill">لماذا ال فليح؟</span>
+                    <h2>مزايا تجعل تجربتك مريحة</h2>
+                </div>
+                <div class="grid grid-4">
+                    <div class="feature" data-reveal>
+                        <div class="feature__icon">🛡️</div>
+                        <h3>ضمان حقيقي</h3>
+                        <p>ضمان يصل إلى 12 شهر على جميع الأجهزة المعروضة.</p>
+                    </div>
+                    <div class="feature" data-reveal>
+                        <div class="feature__icon">🚚</div>
+                        <h3>توصيل سريع</h3>
+                        <p>توصيل لجميع مدن العراق خلال 2 إلى 5 أيام عمل.</p>
+                    </div>
+                    <div class="feature" data-reveal>
+                        <div class="feature__icon">💬</div>
+                        <h3>دعم فني</h3>
+                        <p>فريق جاهز لمساعدتك قبل الشراء وبعده عبر الهاتف.</p>
+                    </div>
+                    <div class="feature" data-reveal>
+                        <div class="feature__icon">💰</div>
+                        <h3>أسعار منافسة</h3>
+                        <p>أفضل الأسعار في السوق مع إمكانية الدفع بالتقسيط.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- دعوة للتفاعل -->
+        <section class="section">
+            <div class="container">
+                <div class="reco-hero" data-reveal>
+                    <h2 style="font-size:clamp(22px,3.4vw,32px);margin-bottom:12px;">ما زلت محتار أي جهاز تشتري؟ 🤔</h2>
+                    <p style="margin-bottom:24px;">أدناك أداة ذكية تختار لك أفضل حاسوب حسب ميزانيتك ونوع استخدامك خلال ثوانٍ.</p>
+                    <a href="recomend.html" class="btn btn-primary btn-lg">ابدأ التوصية الآن ←</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html">
+                        <span class="brand-mark" aria-hidden="true">AF</span>
+                        <span class="brand-text"><strong>ال فليح</strong><small>للحاسوب والبرمجة</small></span>
+                    </a>
+                    <p>شركاءك الموثوقون في عالم الحاسوب — نوفر أجهزة أصلية مضمونة، ونساعدك على اختيار الجهاز المناسب لاحتياجك وميزانيتك.</p>
+                </div>
+                <div>
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الصفحة الرئيسية</a></li>
+                        <li><a href="shop.html">المتجر</a></li>
+                        <li><a href="recomend.html">التوصيات</a></li>
+                        <li><a href="info.html">معلومات عن الحاسوب</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>أصناف الحواسيب</h4>
+                    <ul>
+                        <li><a href="shop.html?type=gaming">حواسيب ألعاب</a></li>
+                        <li><a href="shop.html?type=editing">أجهزة مونتاج</a></li>
+                        <li><a href="shop.html?type=programming">أجهزة برمجة</a></li>
+                        <li><a href="shop.html?type=browsing">حواسيب تصفح</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>تواصل معنا</h4>
+                    <ul class="footer-contact">
+                        <li><span class="ico">📍</span> العراق — البصرة</li>
+                        <li><span class="ico">📞</span> <a href="tel:07701234567">0770 123 4567</a></li>
+                        <li><span class="ico">✉️</span> <a href="mailto:info@alfalih.example">info@alfalih.example</a></li>
+                        <li><span class="ico">🕐</span> يومياً: 9 صباحاً — 10 مساءً</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © <span data-year></span> <b>شركة ال فليح للحاسوب والبرمجة</b> — جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        /* عرض المنتجات المميزة في الصفحة الرئيسية */
+        document.addEventListener("DOMContentLoaded", () => {
+            const featuredIds = [0, 5, 8];
+            const grid = document.getElementById("featuredGrid");
+            if (!grid) return;
+
+            featuredIds.forEach((id, i) => {
+                const pc = ALL_COMPUTERS.find(c => c.id === id);
+                if (!pc) return;
+                const meta = typeMeta(pc.type);
+                const el = document.createElement("article");
+                el.className = "card product-card";
+                el.setAttribute("data-reveal", "");
+                el.style.transitionDelay = (i * 90) + "ms";
+                el.innerHTML = `
+                    <span class="badge-type">${meta.icon} ${meta.label}</span>
+                    <div class="card__media"><img src="${pc.image}" alt="${pc.name}" loading="lazy"></div>
+                    <div class="card__content">
+                        <h3>${pc.name}</h3>
+                        <p class="tagline">${pc.tagline}</p>
+                        <div class="price-row">
+                            <span class="price">${formatPrice(pc.price)}</span>
+                            <small>شامل الضمان</small>
+                        </div>
+                        <div class="card__actions">
+                            <button class="btn btn-primary" onclick="viewDetails(${pc.id})">التفاصيل</button>
+                            <button class="btn btn-ghost" data-order="${pc.id}">اطلب الآن</button>
+                        </div>
+                    </div>`;
+                el.addEventListener("click", e => {
+                    if (!e.target.closest("button")) viewDetails(pc.id);
+                });
+                grid.appendChild(el);
+            });
+
+            grid.querySelectorAll("[data-order]").forEach(btn => {
+                btn.addEventListener("click", e => {
+                    e.stopPropagation();
+                    openOrderModal(getComputerById(btn.dataset.order));
+                });
+            });
+        });
+    </script>
 </body>
 </html>

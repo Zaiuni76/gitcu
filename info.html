@@ -1,43 +1,287 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <link rel="stylesheet" href="css/info_style.css">
     <meta charset="UTF-8">
-    <title>تشريح الحاسوب الشخصي: رحلة في أعماق العتاد الصلب</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="دليل شامل يشرح قطع الحاسوب: المعالج، اللوحة الأم، الرام، كرت الشاشة، التخزين، الشاشة، وكيف تختار حاسوبك المناسب.">
+    <title>تشريح الحاسوب الشخصي | ال فليح للحاسوب والبرمجة</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-      <div id="btnholder">
-        <button id="sideBtn">
-            <span class="line"></span>
-            <span class="line"></span>
-            <span class="line"></span>
-        </button>
-      </div>
-    <aside id="sidebar">
-        <button id="sideBtn1"><h1 id="sidebarTitle">[x] </h1></button>
-        <hr>
-        <ul>
-            <li><a href="index.html">الصفحة الرئيسية</a></li>
-            <li><a href="shop.html">المتجر</a></li>
-            <li><a href="info.html">معلومات</a></li>
-            <li><a href="recomend.html">توصيات</a></li>  
-        </ul>
+
+    <!-- شريط تقدم القراءة -->
+    <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+    <!-- الهيدر -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <button class="hamburger" data-menu-open aria-label="فتح القائمة" aria-expanded="false" aria-controls="sidebar">
+                <span class="line"></span><span class="line"></span><span class="line"></span>
+            </button>
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">AF</span>
+                <span class="brand-text"><strong>ال فليح</strong><small>للحاسوب والبرمجة</small></span>
+            </a>
+            <nav class="main-nav" aria-label="التنقل الرئيسي">
+                <a href="index.html">الرئيسية</a>
+                <a href="shop.html">المتجر</a>
+                <a href="recomend.html">التوصيات</a>
+                <a href="info.html">معلومات</a>
+            </nav>
+            <a href="shop.html" class="btn btn-primary btn-sm header-cta">🛒 تسوّق الآن</a>
+        </div>
+    </header>
+
+    <!-- القائمة الجانبية -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar" aria-hidden="true">
+        <div class="sidebar-head">
+            <strong>القائمة الرئيسية</strong>
+            <button class="icon-btn" data-menu-close aria-label="إغلاق القائمة">✕</button>
+        </div>
+        <nav aria-label="قائمة جانبية">
+            <ul>
+                <li><a href="index.html"><span class="ico">🏠</span> الصفحة الرئيسية</a></li>
+                <li><a href="shop.html"><span class="ico">🛒</span> المتجر</a></li>
+                <li><a href="recomend.html"><span class="ico">✨</span> التوصيات</a></li>
+                <li><a href="info.html"><span class="ico">📚</span> معلومات عن الحاسوب</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-foot">
+            <b>شركة ال فليح للحاسوب والبرمجة</b>
+            أحدث الأجهزة وأفضل الأسعار — نخدم جميع مدن العراق 🇮🇶
+        </div>
     </aside>
- 
-    <h1>تشريح الحاسوب الشخصي: رحلة في أعماق العتاد الصلب (PC Hardware)</h1>
 
-    <p class="article-text">إن جهاز الحاسوب الشخصي ليس مجرد صندوق معدني يضم مجموعة من الأسلاك والشرائح الإلكترونية العشوائية، بل هو منظومة متكاملة وشديدة التعقيد...</p>
+    <main>
+        <section class="section" style="padding-top:34px;">
+            <div class="container">
+                <div class="article-layout">
 
-    <h2 class="article-heading">1. وحدة المعالجة المركزية (CPU): العقل المدبر والمايسترو</h2>
-    <p class="article-text">وحدة المعالجة المركزية هي العقل الفعلي للحاسوب...</p>
-    <p class="article-text">لا يُقاس أداء المعالج اليوم بسرعته الترددية فحسب...</p>
+                    <!-- الفهرس الجانبي -->
+                    <aside class="toc" aria-label="محتويات المقال">
+                        <h3>📑 محتويات المقال</h3>
+                        <ol id="tocList">
+                            <li><a href="#cpu">وحدة المعالجة CPU</a></li>
+                            <li><a href="#motherboard">اللوحة الأم</a></li>
+                            <li><a href="#ram">ذاكرة الوصول RAM</a></li>
+                            <li><a href="#gpu">كرت الشاشة GPU</a></li>
+                            <li><a href="#storage">وحدة التخزين</a></li>
+                            <li><a href="#psu">الطاقة والتبريد</a></li>
+                            <li><a href="#screen">الشاشة</a></li>
+                            <li><a href="#choose">كيف تختار حاسوبك؟</a></li>
+                        </ol>
+                    </aside>
 
-    <h2 class="article-heading">2. اللوحة الأم (Motherboard): الجهاز العصبي والبنية التحتية</h2>
-    <p class="article-text">إذا كان المعالج هو العقل، فإن اللوحة الأم هي الجهاز العصبي...</p>
-    <p class="article-text">من أهم المكونات العميقة في اللوحة الأم هي دوائر تنظيم الطاقة...</p>
+                    <!-- المقال -->
+                    <article class="article">
+                        <div class="article-hero">
+                            <h1>تشريح الحاسوب الشخصي: رحلة في أعماق العتاد الصلب</h1>
+                            <p>دليل عربي مبسّط يشرح كل قطعة داخل جهاز الحاسوب، وبماذا تؤثر على الأداء — حتى تشتري وأنت مدرك تماماً ماذا تدفع مقابله.</p>
+                        </div>
 
-    <!-- وهكذا باقي الأقسام بنسخ الفئة class="article-heading" و class="article-text" -->
+                        <p class="article-text">
+                            جهاز الحاسوب ليس مجرد صندوق معدني يضم أسلاكاً وشرائح عشوائية، بل هو <b>منظومة متكاملة</b>
+                            تعمل فيها كل قطعة بلغة واحدة. فهم هذه القطع يعني أنك لن تُخدع في مواصفات جهازك،
+                            ولتختار الجهاز الذي يناسب عملك الحقيقي لا الذي يناسب فقط لافتة الإعلان.
+                        </p>
 
-    <script src="java.js"></script>
+                        <h2 id="cpu"><span class="num">1</span> وحدة المعالجة المركزية (CPU) — العقل المدبر</h2>
+                        <p class="article-text">
+                            المعالج هو المنفّذ لكل الأوامر في الجهاز: من فتح المتصفح إلى تصيير الفيديو وتشغيل اللعبة.
+                            يُقاس أداءه بعدد <b>الأنوية (Cores)</b> و<b>المسارات (Threads)</b> و<b>التردد (GHz)</b>،
+                            لكن العامل الأهم عملياً هو معماريته (Generations) — فمعالج من الجيل الأحدث بأربع أنوية
+                            قد يتفوّق على قديم بثمانية أنوية.
+                        </p>
+                        <ul>
+                            <li><b>الاستخدام العادي والتصفح:</b> Intel Core i3 أو AMD Ryzen 3 تكفي تماماً.</li>
+                            <li><b>البرمجة والمونتاج الخفيف:</b> Core i5 / Ryzen 5 هي الحد الأدنى المريح.</li>
+                            <li><b>المونتاج الثقيل والألعاب:</b> Core i7 / Ryzen 7 فما فوق.</li>
+                            <li>انتبه للفرق بين نسخ <b>H</b> (أداء عالي وحرارة أعلى) و<b>U</b> (اقتصادي وطول بطارية) في الحواسيب المحمولة.</li>
+                        </ul>
+                        <div class="callout">💡 <b>نصيحة:</b> لا تدفع مقابل ترددات عالية إذا كان عملك لا يستفيد منها — الأنوية والتبريد أهم للجهاز المستمر في العمل لساعات.</div>
+
+                        <h2 id="motherboard"><span class="num">2</span> اللوحة الأم (Motherboard) — الجهاز العصبي</h2>
+                        <p class="article-text">
+                            اللوحة الأم هي التي تربط كل القطع ببعضها: المعالج، الذاكرة، كرت الشاشة، الأقراص، ومنافذ
+                            الطاقة والبيانات. جودتها تحدد <b>استقرار الجهاز</b> وقدرته على الترقية مستقبلاً.
+                        </p>
+                        <ul>
+                            <li><b>المقبس (Socket):</b> يجب أن يتوافق مع معالجك (مثل AM5 لمعالجات AMD الحديثة).</li>
+                            <li><b>شرائح الذاكرة:</b> عدد الشرائح يسمح لك بتوسيع الرام لاحقاً.</li>
+                            <li><b>منافذ M.2 وSATA:</b> لتركيب أقراص SSD سريعة وإضافية.</li>
+                            <li><b>دوائر تنظيم الطاقة (VRM):</b> خصوصاً في لوحات البراءات (X, Z, B) — تؤثر بقوة على ثبات المعالج.</li>
+                        </ul>
+
+                        <h2 id="ram"><span class="num">3</span> ذاكرة الوصول العشوائي (RAM) — مساحة العمل</h2>
+                        <p class="article-text">
+                            الرام مخزون مؤقت تعيش فيه البرامج أثناء تشغيلها. كلما زادت، زادت البرامج التي تستطيع
+                            فتحها دفعة واحدة دون تخميد الجهاز. لكن <b>الحجم ليس كل شيء</b>: التردد (MHz) وزوجية
+                            التثبيت (Dual Channel) يرفعان الأداء الفعلي بشكل ملموس.
+                        </p>
+                        <ul>
+                            <li><b>4GB:</b> الحد الأدنى للمهام المكتبية فقط — يُنصح بعدمها اليوم.</li>
+                            <li><b>8GB:</b> مناسبة للاستخدام اليومي والبرمجة الخفيفة.</li>
+                            <li><b>16GB:</b> الخيار الأمثل لمعظم المستخدمين: ألعاب، مونتاج، وتشغيلات متعددة.</li>
+                            <li><b>32GB فما فوق:</b> للمونتاج الاحترافي، البث، والتطبيقات الثقيلة.</li>
+                        </ul>
+                        <div class="callout callout--warn">⚠️ <b>تنبيه:</b> الرام المقترنة على اللوحة الأم (الغير قابلة للتبديل) في كثير من الحواسيب النحيفة — فكّر في الحجم جيداً قبل الشراء.</div>
+
+                        <h2 id="gpu"><span class="num">4</span> كرت الشاشة (GPU) — رسام الصور</h2>
+                        <p class="article-text">
+                            كرت الشاشة مسؤول عن رسم كل ما تراه على الشاشة، وله دور محوري في الألعاب وبرامج
+                            المونتاج والذكاء الاصطناعي. المعالجات المدمجة (Integrated) كافية للتصفح، لكن
+                            <b>الألعاب والموشن جرافيك</b> تحتاج كرتاً مستقلاً (Discrete) بذاكرة مخصصة.
+                        </p>
+                        <ul>
+                            <li><b>Intel Iris Xe / AMD Radeon:</b> ألعاب خفيفة وإنتاج محتوى متوسط.</li>
+                            <li><b>NVIDIA RTX 3050 / 4050:</b> بوابة دخول ممتازة للألعاب الحديثة بدقة FHD.</li>
+                            <li><b>NVIDIA RTX 4060 فما فوق:</b> ألعاب FHD/QHD بإعدادات عالية + تسريع الـ AI.</li>
+                            <li>انتبه لذاكرة الـ <b>VRAM</b>: 8GB صارت الحد الصحي للألعاب الحديثة.</li>
+                        </ul>
+
+                        <h2 id="storage"><span class="num">5</span> وحدة التخزين (Storage) — ذاكرتك الدائمة</h2>
+                        <p class="article-text">
+                            هنا تعيش ملفاتك وأنظمتك. الفرق بين الأقراص الصلبة القديمة (HDD) والصلبة الحديثة (SSD)
+                            هو الفرق بين «يرثي» و«يرتفع»: قرص SSD يقلّص زمن إقلاع النظام من دقائق إلى ثوانٍ،
+                            ويمنح الأنظمة كلها إحساساً بالسرعة.
+                        </p>
+                        <ul>
+                            <li><b>SSD NVMe (M.2):</b> الأسرع — يصل إلى آلاف الـ MB/s، الأنسب لكل حديث.</li>
+                            <li><b>SSD SATA:</b> أسرع بكثير من HDD وبسعر مناسب.</li>
+                            <li><b>HDD:</b> تخزين رخيص للملفات الكبيرة فقط (أرشيف، ألعاب غير نشطة).</li>
+                            <li>سعّر نفسك: <b>512GB</b> هي نقطة التوازن اليوم، و<b>1TB</b> للمحترفين.</li>
+                        </ul>
+
+                        <h2 id="psu"><span class="num">6</span> مصدر الطاقة والتبريد — القلب والرئة</h2>
+                        <p class="article-text">
+                            مصدر الطاقة (PSU) يحوّل الكهرباء إلى جهد يتحمله الجهاز، وتدوير المروحة والأنابيب الحرارية
+                            (Cooling) هي التي تمنع الحرارة من سرقة الأداء. تجاهل هاتين القطعتين = تجاهل استقرار
+                            الجهاز ككل.
+                        </p>
+                        <ul>
+                            <li>اختر <b>PSU بشهادة 80 Plus</b> (Bronze على الأقل) وبقدرة أكبر بـ 20–30% من حاجة جهازك.</li>
+                            <li>في الحواسيب المحمولة: انتبه لموقع المروحة ومدخلات الهواء — التنظيف الدوري ممتاز.</li>
+                            <li>إذا كان الجهاز يسخن ويخمد أثناء اللعب، فالمشكلة غالباً في التبريد لا في الألعاب.</li>
+                        </ul>
+
+                        <h2 id="screen"><span class="num">7</span> الشاشة — نافذتك على العالم</h2>
+                        <p class="article-text">
+                            في الحواسيب المحمولة الشاشة جزء لا يتجزأ من الجهاز. دقة أعلى تمنحك مساحة عمل أوسع،
+                            وتردد أعلى (120Hz و144Hz) يجعل الحركة سلسة ومرئية للعين خصوصاً في الألعاب.
+                        </p>
+                        <ul>
+                            <li><b>الدقة:</b> FHD (1920×1080) هي المعيار المريح، و4K للمحترفين.</li>
+                            <li><b>التردد:</b> 60Hz للاستخدام العام، 120Hz+ للألعاب.</li>
+                            <li><b>النوع:</b> IPS لزوايا رؤية ودقّة ألوان أفضل، وOLED لسود عميق.</li>
+                            <li><b>السطوع:</b> 300 نت على الأقل إن كنت تستخدم الجهاز خارج المنزل.</li>
+                        </ul>
+
+                        <h2 id="choose"><span class="num">8</span> كيف تختار حاسوبك المناسب؟</h2>
+                        <p class="article-text">
+                            بعد كل ما سبق، القرار يصبح بسيطاً: حدّد <b>عملك الأساسي</b> أولاً، ثم ضع سقفاً
+                            للميزانية، ثم وزّع الأولويات بين المعالج والرام والتخزين — وكرت الشاشة إن كنت
+                            تلعب أو تحرّر فيديو.
+                        </p>
+                        <ul>
+                            <li><b>للتصفح والدراسة:</b> i3/Ryzen 3 + 8GB + 256GB SSD.</li>
+                            <li><b>للبرمجة:</b> i5/Ryzen 5 + 16GB + 512GB SSD.</li>
+                            <li><b>للمونتاج:</b> i5–i7/Ryzen 5–7 + 16GB + كرت شاشة مخصص + شاشة دقيقة الألوان.</li>
+                            <li><b>للألعاب:</b> كرت RTX مستقل + 16GB + شاشة 120Hz+ ومعالج لا يشكّل عنقاً للكارت.</li>
+                        </ul>
+                        <div class="callout">
+                            🎯 <b>جاهز لقرارك؟</b>
+                            استخدم <a href="recomend.html">أداة التوصيات الذكية</a> في موقعنا — أدخل ميزانيتك
+                            ونوع استخدامك وسنقترح عليك الجهاز الأنسب خلال ثوانٍ.
+                        </div>
+
+                        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;">
+                            <a href="shop.html" class="btn btn-primary">🛒 تصفّح المتجر الآن</a>
+                            <a href="recomend.html" class="btn btn-outline">✨ جرّب أداة التوصيات</a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html">
+                        <span class="brand-mark" aria-hidden="true">AF</span>
+                        <span class="brand-text"><strong>ال فليح</strong><small>للحاسوب والبرمجة</small></span>
+                    </a>
+                    <p>شركاءك الموثوقون في عالم الحاسوب — نوفر أجهزة أصلية مضمونة، ونساعدك على اختيار الجهاز المناسب لاحتياجك وميزانيتك.</p>
+                </div>
+                <div>
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الصفحة الرئيسية</a></li>
+                        <li><a href="shop.html">المتجر</a></li>
+                        <li><a href="recomend.html">التوصيات</a></li>
+                        <li><a href="info.html">معلومات عن الحاسوب</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>أصناف الحواسيب</h4>
+                    <ul>
+                        <li><a href="shop.html?type=gaming">حواسيب ألعاب</a></li>
+                        <li><a href="shop.html?type=editing">أجهزة مونتاج</a></li>
+                        <li><a href="shop.html?type=programming">أجهزة برمجة</a></li>
+                        <li><a href="shop.html?type=browsing">حواسيب تصفح</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>تواصل معنا</h4>
+                    <ul class="footer-contact">
+                        <li><span class="ico">📍</span> العراق — البصرة</li>
+                        <li><span class="ico">📞</span> <a href="tel:07701234567">0770 123 4567</a></li>
+                        <li><span class="ico">✉️</span> <a href="mailto:info@alfalih.example">info@alfalih.example</a></li>
+                        <li><span class="ico">🕐</span> يومياً: 9 صباحاً — 10 مساءً</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © <span data-year></span> <b>شركة ال فليح للحاسوب والبرمجة</b> — جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        /* شريط تقدم القراءة + تمييز القسم النشط في الفهرس */
+        (function () {
+            const bar = document.getElementById("progressBar");
+            const links = Array.from(document.querySelectorAll("#tocList a"));
+            const sections = links
+                .map(a => document.querySelector(a.getAttribute("href")))
+                .filter(Boolean);
+
+            function onScroll() {
+                /* شريط التقدم */
+                const doc = document.documentElement;
+                const max = doc.scrollHeight - doc.clientHeight;
+                bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+
+                /* تمييز القسم الظاهر حالياً */
+                let current = sections[0];
+                for (const sec of sections) {
+                    if (sec.getBoundingClientRect().top <= 140) current = sec;
+                }
+                links.forEach(a => {
+                    a.classList.toggle("is-active",
+                        current && a.getAttribute("href") === "#" + current.id);
+                });
+            }
+
+            window.addEventListener("scroll", onScroll, { passive: true });
+            onScroll();
+        })();
+    </script>
 </body>
 </html>
